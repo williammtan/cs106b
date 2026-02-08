@@ -1,0 +1,113 @@
+Before submitting this file, make sure that there are no more TODO
+placeholders remaining in the file (and remove this comment too).
+
+Warmup
+------
+
+Q1. Looking at a call stack listing in a debugger, what is the indication that the program being debugged uses recursion?
+There is many of the same function being called in the Call Stack.
+
+Q2. Subtract the innermost level number from the outermost to get the maximum count of stack frames that fit in the capacity of the call stack. How many stack frames fit in your system's call stack?
+16679
+
+Q3. Describe how the symptoms of infinite recursion differ from the symptoms of an infinite loop.
+Infinite loop will run forever, infinite recursion will cause StackOverflow and crash.
+
+Q4. In place of selecting values over a defined range, an alternate approach would be to randomly select values for base and exponent. Such a test case would test something different each time you ran it. This test approach is part of a larger approach known as "fuzz" testing. What do you see as possible benefit and downside of randomness being used in a test case?
+Benefit: It could also randomly find an edge case
+Downside: Test cases are not reproducible, you may get test passes even though errors exist.
+
+Q5. What was the number of iterations of `recPower` did it take on your system to amount to a quarter second? Copy/paste the time results of the two time trial sequences running on that number of iterations.
+1000000
+Line 100 TIME_OPERATION manyPowerCalls(5, size) (size =        4) completed in    0.007 secs
+Line 100 TIME_OPERATION manyPowerCalls(5, size) (size =        8) completed in    0.009 secs
+Line 100 TIME_OPERATION manyPowerCalls(5, size) (size =       16) completed in    0.013 secs
+Line 100 TIME_OPERATION manyPowerCalls(5, size) (size =       32) completed in    0.015 secs
+Line 100 TIME_OPERATION manyPowerCalls(5, size) (size =       64) completed in    0.020 secs
+Line 100 TIME_OPERATION manyPowerCalls(5, size) (size =      128) completed in    0.024 secs
+
+
+Q6. Explain how the recursive structure of `recPower` results in a Big-O runtime of `O(lgN)` relative to the size of its `exp` argument.
+recPower splits every power of N into the square of two power calls to N/2, thus the multiplication is repeated log_2(N) times resulting in a O(logN) time complexity.
+
+
+Balanced
+--------
+
+Q7. Compare your recursive solution to the iterative approach used for the Check Balance problem in [Section 1][section1]. Which version do you find easier to read and understand? In which version did you find it easier to confirm the correct behavior?
+Found it more elegant, and easier to read and verify the behavior of the recursive implementation. 
+
+Merge
+-----
+
+Q8. Give a rough estimate of the maximum length sequence that could be successfully merged on your system assuming a recursive implementation of `binaryMerge`.
+Given a callstack of 16679, the max size of an array would be 2^16679.
+
+Q9. What would be the observed behavior if attempting to recursively merge a sequence larger than that maximum?
+StackOverflow error, since the number of recursive function calls exceeds the maximum callstack.
+
+Q10. Include the data from your execution timing and explain how it supports your Big O prediction for `binaryMerge`.
+Prediction: O(n)
+
+Line 161 TIME_OPERATION binaryMerge(a,b) (size =  1000000) completed in    0.125 secs
+Line 161 TIME_OPERATION binaryMerge(a,b) (size =  2000000) completed in    0.251 secs
+Line 161 TIME_OPERATION binaryMerge(a,b) (size =  4000000) completed in    0.505 secs
+Line 161 TIME_OPERATION binaryMerge(a,b) (size =  8000000) completed in    1.030 secs
+
+The data matches with the predicted Big-O, since doubling the size roughly doubles the runtime and thus it is O(n).
+
+Q11. Include the data from your execution timing and explain how it supports your Big O prediction for `naiveMultiMerge`.
+Prediction: O(n*k)
+
+
+Line 175 TIME_OPERATION naiveMultiMerge(input) (size = n=32768, k=16) completed in    0.034 secs
+Line 175 TIME_OPERATION naiveMultiMerge(input) (size = n=32768, k=32) completed in    0.066 secs
+Line 175 TIME_OPERATION naiveMultiMerge(input) (size = n=32768, k=64) completed in    0.128 secs
+Line 175 TIME_OPERATION naiveMultiMerge(input) (size = n=32768, k=128) completed in    0.257 secs
+Line 175 TIME_OPERATION naiveMultiMerge(input) (size = n=32768, k=256) completed in    0.507 secs
+Line 175 TIME_OPERATION naiveMultiMerge(input) (size = n=65536, k=16) completed in    0.068 secs
+Line 175 TIME_OPERATION naiveMultiMerge(input) (size = n=65536, k=32) completed in    0.130 secs
+Line 175 TIME_OPERATION naiveMultiMerge(input) (size = n=65536, k=64) completed in    0.254 secs
+Line 175 TIME_OPERATION naiveMultiMerge(input) (size = n=65536, k=128) completed in    0.510 secs
+Line 175 TIME_OPERATION naiveMultiMerge(input) (size = n=65536, k=256) completed in    1.001 secs
+Line 175 TIME_OPERATION naiveMultiMerge(input) (size = n=131072, k=16) completed in    0.134 secs
+Line 175 TIME_OPERATION naiveMultiMerge(input) (size = n=131072, k=32) completed in    0.261 secs
+Line 175 TIME_OPERATION naiveMultiMerge(input) (size = n=131072, k=64) completed in    0.510 secs
+Line 175 TIME_OPERATION naiveMultiMerge(input) (size = n=131072, k=128) completed in    1.005 secs
+Line 175 TIME_OPERATION naiveMultiMerge(input) (size = n=131072, k=256) completed in    2.000 secs
+Line 175 TIME_OPERATION naiveMultiMerge(input) (size = n=262144, k=16) completed in    0.269 secs
+Line 175 TIME_OPERATION naiveMultiMerge(input) (size = n=262144, k=32) completed in    0.522 secs
+Line 175 TIME_OPERATION naiveMultiMerge(input) (size = n=262144, k=64) completed in    1.055 secs
+Line 175 TIME_OPERATION naiveMultiMerge(input) (size = n=262144, k=128) completed in    2.064 secs
+Line 175 TIME_OPERATION naiveMultiMerge(input) (size = n=262144, k=256) completed in    4.058 secs
+Line 175 TIME_OPERATION naiveMultiMerge(input) (size = n=524288, k=16) completed in    0.538 secs
+Line 175 TIME_OPERATION naiveMultiMerge(input) (size = n=524288, k=32) completed in    1.035 secs
+Line 175 TIME_OPERATION naiveMultiMerge(input) (size = n=524288, k=64) completed in    2.032 secs
+Line 175 TIME_OPERATION naiveMultiMerge(input) (size = n=524288, k=128) completed in    4.053 secs
+Line 175 TIME_OPERATION naiveMultiMerge(input) (size = n=524288, k=256) completed in    8.013 secs
+
+The prediction is correct, as when n doubles, the runtime doubles and when k doubles, the runtime doubles as well. Thus, the Big-O is O(n*k).
+
+Q12. Include the data from your execution timing and explain how it demonstrates `O(n log k)` runtime for `recMultiMerge`.
+k	Runtime (seconds)
+16	0.147
+32	0.183
+64	0.213
+128	0.262
+256	0.294
+
+Plotting in desmos shows that runtime is proportional to log(k) from the line of best fit: y=-0.004+0.0538125*ln(k)
+
+n	Runtime (seconds)
+262144	0.147
+524288	0.304
+1048576	0.566
+2097152	1.123
+4194304	2.264
+
+We can also easilyt see how doubling n approximately  doubles runtime, and thus runtime is proportional to n.
+
+Thus, combining the two relationships, we get O(n log k).
+
+Q13. You run `recMultiMerge` on a sequence of size 1 million and see that it completes just fine. Explain why this is not running afoul of the call stack capacity limitation.  _Hint_: How many stack frames (levels) are expected to be on the call stack at the deepest point in the recursion in `recMultiMerge`?
+Because recMultiMerge recursively splits the problem into halves, it only calls recMultiMerge log_2(1 million)=~20 times, much less than the stack call limit of 16679.

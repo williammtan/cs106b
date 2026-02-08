@@ -1,0 +1,26 @@
+
+
+double average(Vector<int> & gradeVec) {
+    double s = 0;
+    for(int x: gradeVec) {
+        s += x;
+    }
+    return s / gradeVec.size();
+}
+
+void histogram(Map<string,Vector<int>> & grades, Map<int,int> & hist) {
+    for(string studentName : grades) {
+        int avg = average(grades[studentName]);
+        hist[(avg/10)*10]++;
+    }
+}
+
+void printHistogram(Map & hist) {
+    for(int bucket: hist) {
+        cout << bucket << "s:"
+        for(int i=0;i<hist[bucket];i++) {
+            cout << '*';
+        }
+        cout << endl;
+    }
+}

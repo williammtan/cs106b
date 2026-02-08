@@ -1,0 +1,52 @@
+Warmup
+------
+Q1. What is the value of `totalMoves` after stepping over the call to `moveTower` in `hanoiAnimation`?
+15
+
+Q2. What is the value of the `totalMoves` variable after stepping over the first recursive sub-call? (In other words, within `moveTower` just after stepping over the first recursive sub-call to `moveTower` inside the `else` statement.)
+7
+
+Q3. After breaking at the base case of `moveTower` and then choosing Step Out, where do you end up? (What function are you in, and at what line number?) What is the value of the `totalMoves` variable at this point?
+moveTower (L67), totalMoves=1
+
+Q4. What is the smallest possible input that you used to trigger the bug in the program?
+{n} for any n.
+
+Q5. Identify the one-character error in the code and explain why that one-character bug causes the function to return the output you see when running on the minimal input you listed above. You should be able to specifically account for how the error causes the result to change from “completely correct” to “terribly wrong.”
+`sumSoFar += v[index]`
+This modifies sumSoFar, thus calling the same recursion twice and also not checking the case to exclude current value. Thus, it will not search all subsets and return 2x the number of zero subsets it searches.
+
+Voting
+------
+Q13: Include the data from your execution timing and explain how is supports your Big O prediction for computePowerIndex.
+Big O Prediction: O(n 2^n)
+
+n,time
+0,0
+1,0
+2,0
+3,0
+4,0
+5,0
+6,0.001
+7,0
+8,0
+9,0
+10,0.001
+11,0.002
+12,0.003
+13,0.009
+14,0.018
+15,0.039
+16,0.084
+17,0.178
+18,0.389
+19,0.812
+20,1.86
+
+Plotting in desmos blocks_size vs (time/block_size) shows an exponential fit to y=3.16*10^-8*2.105^n (with R^2=0.9996) thus proving that the Big O is n*2^n.
+
+Q14: Use the timing and Big O to predict how long it would take to compute the power index for the 51 voting blocks in the US electoral system.
+
+time = 3.16*10^-8*2.105^(51)*51
+~ 4.93 * 10^10 sec / 1,562 years

@@ -1,0 +1,16 @@
+1. load k into a stack
+2. take from stack and put into queue
+3. dequeue then enqueue the (n-k) entries
+
+void reverseFirstKFromQueue(Queue<int> &queue, int k) {
+    Stack<int> stack;
+    for(int i=0;i<k;i++) {
+        stack.push(queue.dequeue());
+    }
+    for(int i=0;i<k;i++) {
+        queue.enqueue(stack.pop());
+    }
+    for(int i=0;i<queue.size()-k;i++) {
+        queue.enqueue(queue.dequeue());
+    }
+}

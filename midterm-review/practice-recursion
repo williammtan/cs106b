@@ -1,0 +1,29 @@
+Vector<string> allPaths(Grid<bool> &g, string path, GridLocation &loc) {
+    // check all directions and if can, recurse there
+    Vector<string> paths;
+
+    if(loc.row == g.numRows()-1 && loc.col == g.numCols()-1) {
+        paths.add(path);
+        return paths;
+    } else {
+        Vector<GridLocation> dLoc = {GridLocation(0,-1), GridLocation(1,0), GridLocation(0,1), GridLocation(-1,0)};
+        string dStr = "nesw";
+        
+        for(int i=0;i<4;i++) {
+            GridLocation dLocMove = dLoc[i];
+            GridLocation movePos = g.row+dLocMove.row, g.col+dLocMove.col;
+            if(!g[movePos]) {
+                // empty
+                g[movePos] = true;
+                paths += allPaths(g, path + dStr[i], loc);
+                g[movePos] = false;
+            }
+        }
+    }
+
+}
+
+Vector<string> allPaths(Grid<bool> &g) {
+    g[GridLocation(0,0)] = true;
+    allPaths(g, "", GridLocation(0,0));
+}

@@ -1,0 +1,3 @@
+output/*
+!output/welcome_output_*.txt
+*.zip

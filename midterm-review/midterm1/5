@@ -1,0 +1,73 @@
+
+int count11(string s) {
+    int idx = s.find("11");
+    if(idx == -1) {
+        return 0;
+    }
+    int newS = s.substr(0,idx) + s.substr(idx+2);
+    return count11(newS) + 1;
+}
+
+int count11(string s) {
+    if(s.size() <= 1) {
+        return 0;
+    }
+    if(s[0] == '1' && s[1] == '1') {
+        return 1 + count11(s.substr(2));
+    }
+    return count11(s.substr(1));
+}
+
+string changeXY(string s) {
+    if(s.size() == 0) {
+        return "";
+    }
+    if(s[0] == 'x') {
+        return 'y' + changeXY(x.substr(1));
+    }
+    return s[0] + changeXY(x.substr(1));
+}
+
+
+void permuteNoDupsHelper(string &s, string &soFar) {
+    if(s.size() == 0) {
+        for(int i=0;i<soFar.size()-1;i++) {
+            if(soFar[i] == soFar[i+1]) {
+                return;
+            }
+        }
+        cout << soFar << " ";
+    } else {
+        for(int i=0;i<s.size();i++) {
+            // use s[i]
+            char c = s[i];
+            s.erase(i,1);
+            soFar += c;
+            permuteNoDupsHelper(s, soFar);
+            // undo
+            s.insert(i, c);
+            soFar.erase(soFar.size()-1);
+        }
+    }
+}
+
+
+void permuteNoDupsHelper(string s, string soFar) {
+    if(s.size() == 0) {
+        cout << soFar << " ";
+    } else {
+        for(int i=0;i<s.size();i++) {
+            // use s[i]
+            char c = s[i];
+            string newS = s.substr(0,i) + s.substr(i+1);
+            string newSoFar = soFar + c;
+            if(soFar.size() > 0 || soFar[soFar.size()-1]!=c) {
+                permuteNoDupsHelper(newS, newSoFar);
+            }
+        }
+    }
+}
+
+void permuteNoDups(string s) {
+   permuteNoDupsHelper(s, ""); 
+}

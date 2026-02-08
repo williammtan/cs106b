@@ -1,0 +1,73 @@
+Before submitting this file, make sure that there are no more TODO
+placeholders remaining in the file (and remove this comment too).
+
+Warmup
+------
+
+Q1. The display of the Stack in the debugger uses the labels `top` and `bottom` to mark the two ends of the stack. How are the contents labeled when the Stack contains only one element?
+The only element exists in the `top` label.
+
+Q2. For which type of inputs does the function go into an infinite loop?
+Where the queue ONLY consists of negative numbers.
+
+Q3. Show your edited code for `duplicateNegatives` that fixes the problem with the infinite loop.
+void duplicateNegatives(Queue<int>& q) {
+    int n = q.size();
+    for (int i = 0; i < n; i++) {
+        int val = q.dequeue();
+        q.enqueue(val);
+        if (val < 0) {
+            q.enqueue(val);   // double up on negative numbers
+        }
+    }
+}
+
+Q4. What is the better fix to `sumStack` that corrects the bug?
+int sumStack(Stack<int> s) {
+    int total = 0;
+    while (!s.isEmpty()) {
+        total += s.pop();
+    }
+    return total;
+}
+
+
+Maze
+----
+Q5. After you have written your test cases, describe your testing strategy to confirm that your `validatePath` operates as intended. How confident are you that it works correctly in all cases?
+My test cases cover the other cases where an error should be thrown (looped paths and paths containing gaps). I also tested a complex valid case where it zig-zags to the exit. I am quite confident this works in all cases, however their could exist an edge case where the function fails.
+
+Q6. While BFS and DFS are equivalently capable in terms of finding a solution, the two can differ in which solution is found (when there are multiple) and how quickly a solution is discovered. An advantage of BFS is that it always finds the shortest possible solution, explain why this is guaranteed for BFS and not for DFS. An advantage of DFS is that for some mazes it will find a solution more quickly than BFS, explain how this could be so.
+BFS searches by incrementally taking an additional step in all the paths, and thus it will reach the end in the least amounts of steps.
+DFS can find a solution faster than BFS in the case of a very large empty maze. DFS will easily find the solution since it will traverse until reaching exit in possibly one iteration, while BFS will incrementally search all the grid locations until reaching the exit in nRow + nCol - 2 iterations.
+
+Q7. Most students are sold on the benefit of the fancy features provided by `Vector`, `Grid`, and `Set` but the ADT skeptics may question the value of `Stack` and `Queue` ADTs, seeing them as nothing more than a restricted `Vector`. Make your best argument to convince them of the benefits these ADTS have over `Vector`.
+Stack and Queue allow for clear LIFO/FIFO which can increase clarity and reduce errors, compared to the regular Vector. For example with Vector, you need to manually do Vector.remove(Vector.size()-1) instead of a simple as Stack.pop().
+
+
+Search Engine
+-------------
+Q8. Sketch the contents of the inverted index built from the `res/tiny.txt` database file.
+milk: www.shoppinglist.com
+fish: www.shoppinglist.com, www.dr.seuss.net, www.bigbadwolf.com
+bread: www.shoppinglist.com
+5lbmms: www.shoppinglist.com
+red: www.rainbow.org, www.dr.seuss.net
+green: www.rainbow.org
+blue: www.rainbow.org, www.dr.seuss.net
+one: www.dr.seuss.net
+two: www.dr.seuss.net
+i: www.bigbadwolf.com
+eat: www.bigbadwolf.com
+
+
+Beyond Algorithmic Analysis
+---------------------------
+Q9. In a short paragraph, describe a real or plausible scenario not previously presented in lecture in which using techniques like benchmarking or counting "write" steps to improve the performance of an algorithm might benefit Earth's environment. Include your thoughts on how a software engineer working on this piece of code might identify such potential benefits and take them into consideration when designing the code.
+For instance, in running a large database company, if instead a linear search was implemented for each indexing instead of hashing, there would a O(n) instead of O(1) time complexity. This would result in larger computational overhead and utilize more electricity, not neccesarily from all renewable and clean energy sources, increasing the CO2 levels in the atmosphere and contributing to global warming.
+
+Q10. According to the contract that IBM struck with the state of Indiana, the criteria for optimization were improving efficiency of the overall welfare system and reducing fraud. Criteria for reducing wait times and wrongful denials were not included.  However, wrongfully denying benefits has a huge negative  impact on the citizens who rely on the system.  If criteria like minimizing wrongful denials were not included in the contract, should engineers have included them in their optimization algorithm?  Why or why not?
+Although the contract didn't include the user's wellbeing as goals, the engineers still should've considered minimzing wrongful denials due to ethical responsibility.
+
+Q11. Imagine that after completing CS106B you are hired at IBM as an engineer working on this system. How might you have approached designing and setting the goals of this system?  How might you apply algorithmic analysis tools to build a system that achieved  the desired goals? Could you do so in a way that avoids the severe negative impacts on users of the system that are outlined in the case study?
+If I was an engineer at IBM, I would not be entirely defined by goals, but also accessibility and fairness by setting metrics like error rates and user satisfaction scores. i can also implement algorithmic tools/procedures to reduce wrongful denials (eg. human-in-the-loop review).
